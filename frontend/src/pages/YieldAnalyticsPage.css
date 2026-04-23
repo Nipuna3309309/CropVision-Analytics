@@ -1,0 +1,140 @@
+/* ═══ Yield Analytics Page ═══ */
+.yield-analytics-page { max-width: 1400px; }
+
+/* ── Weather Box Plot ── */
+.weather-boxes {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  overflow-x: auto;
+  justify-content: center;
+}
+
+.weather-box-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 80px;
+}
+
+.weather-box-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.weather-box-visual {
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.weather-box-bar {
+  width: 40px;
+  height: 100%;
+  position: relative;
+  background: rgba(30, 41, 59, 0.4);
+  border-radius: 4px;
+  border: 1px solid var(--border-primary);
+}
+
+.weather-box-range {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  background: var(--box-color, var(--accent-cyan));
+  opacity: 0.4;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.weather-box-item:hover .weather-box-range {
+  opacity: 0.6;
+}
+
+.weather-box-median {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 3px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+
+.weather-box-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.weather-box-stats b {
+  color: var(--text-secondary);
+}
+
+/* ── Correlation Matrix ── */
+.corr-matrix {
+  padding: 8px;
+}
+
+.corr-grid {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 12px;
+}
+
+.corr-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  font-size: 0.7rem;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.corr-header {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+}
+
+.corr-row-label {
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.corr-value {
+  color: var(--text-primary);
+  font-weight: 500;
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+
+.corr-value:hover {
+  transform: scale(1.1);
+  z-index: 2;
+}
+
+.corr-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+.full-width-chart {
+  margin-bottom: 24px;
+}
+
+@media (max-width: 600px) {
+  .weather-boxes {
+    justify-content: flex-start;
+  }
+}
